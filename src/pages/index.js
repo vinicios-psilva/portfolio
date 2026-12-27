@@ -59,8 +59,15 @@ export default function Home() {
               <a href="#projetos" className="btn-primary-vp">
                 Ver projetos de dados
               </a>
+              <a
+                href="/curriculo-vinicios-pereira.pdf"
+                download="Curriculo-Vinicios-Pereira-da-Silva.pdf"
+                className="btn-secondary-vp"
+              >
+                <i className="bi bi-download" aria-hidden="true" /> Baixar currículo
+              </a>
               <Link href="/sobre" className="btn-secondary-vp">
-                Resumo &amp; experiência
+                Experiência
               </Link>
             </div>
 

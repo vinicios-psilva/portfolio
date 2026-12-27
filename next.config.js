@@ -3,11 +3,11 @@ module.exports = {
   async headers() {
       return [
         {
-          source: '/public/favicon.ico',
+          source: '/favicon.ico',
           headers: [
             {
               key: 'Cache-Control',
-              value: 'public, max-age=86400', // Cache por 1 dia
+              value: 'public, max-age=0, must-revalidate',
             },
           ],
         },

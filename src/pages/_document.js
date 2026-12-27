@@ -14,8 +14,10 @@ export default function Document() {
           property="og:description"
           content="6 anos de experiência em Business Intelligence, planejamento operacional, automação de processos e IA Generativa."
         />
-        <link rel="icon" type="image/svg+xml" href="/logo-mark.svg" />
-        <link rel="alternate icon" href="/favicon.ico" />
+        <link rel="icon" type="image/svg+xml" href="/logo-mark.svg?v=2" />
+        <link rel="icon" type="image/png" sizes="256x256" href="/icon.png?v=2" />
+        <link rel="shortcut icon" href="/favicon.ico?v=2" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
         <link
           rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"

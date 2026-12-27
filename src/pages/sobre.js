@@ -59,10 +59,17 @@ export default function Sobre() {
 
                 <div className="d-flex flex-column gap-2">
                   <a
+                    href="/curriculo-vinicios-pereira.pdf"
+                    download="Curriculo-Vinicios-Pereira-da-Silva.pdf"
+                    className="btn-primary-vp w-100"
+                  >
+                    <i className="bi bi-download" aria-hidden="true" /> Baixar currículo (PDF)
+                  </a>
+                  <a
                     href={PROFILE.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-primary-vp w-100"
+                    className="btn-secondary-vp w-100"
                   >
                     <i className="bi bi-linkedin" aria-hidden="true" /> LinkedIn
                   </a>
