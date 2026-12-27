@@ -1,7 +1,6 @@
 import Header from "@/components/Header";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import styles from "@/styles/styles.css";
 import Link from "next/link";
 import Helmet from 'react-helmet'
 

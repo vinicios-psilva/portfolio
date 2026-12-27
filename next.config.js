@@ -1,5 +1,6 @@
 module.exports = {
-    async headers() {
+  output: 'standalone',
+  async headers() {
       return [
         {
           source: '/public/favicon.ico',

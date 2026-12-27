@@ -1,7 +1,6 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import Helmet from "react-helmet";
-import styles from "@/styles/styles.css";
 import Link from "next/link";
 
 const Sobre = () => {
