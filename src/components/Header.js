@@ -1,17 +1,14 @@
-import Link from "next/link";
-import Head from "next/head";
+import Head from 'next/head';
 
-
-
-const Header = () => {
+export default function Header({
+  title = 'Vinicios Pereira | Análise de Dados & BI',
+  description = 'Portfólio de Vinicios Pereira da Silva — Analista de Dados & Desenvolvedor Low-Code.',
+}) {
   return (
-    <div>
-        <Head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-      </Head>
-    </div>
-  ) 
+    <Head>
+      <title>{title}</title>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <meta name="description" content={description} />
+    </Head>
+  );
 }
-
-export default Header;

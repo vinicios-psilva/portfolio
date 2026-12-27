@@ -1,40 +1,96 @@
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
+import { useRouter } from 'next/router';
+import Logo from '@/components/Logo';
+import { PROFILE } from '@/data/portfolio';
 
-const Navbar = () => {
+const NAV_LINKS = [
+  { href: '/', label: 'Home' },
+  { href: '/sobre', label: 'Sobre' },
+  { href: '/blog', label: 'Artigos' },
+];
+
+export default function Navbar() {
+  const router = useRouter();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [router.pathname]);
+
   return (
-    <nav className="navbar navbar-expand-sm  ">
-    <div className="container ">
-        <a href="/" className="navbar-brand">
-            <img src="favicon.ico" alt="logo" className="logo"/>
-        </a>
-        <button className="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span className="navbar-toggler-icon"></span>
-        </button>
-        <div className="collapse navbar-collapse justify-content-end " id="navbarNav">
-            <ul className="navbar-nav mr-auto d-flex justify-content-center ">
-                <li className="nav-item">
-                    <Link href="/" legacyBehavior>
-                        <a className="nav-link text-center">HOME</a>
-                    </Link>
-                </li>
-                <li className="nav-item">
-                    <Link href="/blog" legacyBehavior>
-                        <a className="nav-link text-center">BLOG</a>
-                    </Link>
-                </li>
-                <li className="nav-item">
-                    <Link href="/sobre" legacyBehavior>
-                        <a className="nav-link text-center">SOBRE MIM</a>
-                    </Link>
-                </li>
-            </ul>
+    <header className="site-header">
+      <div className="container site-header-inner">
+        <Link href="/" className="site-brand-link" aria-label="Página inicial - Vinicios Pereira">
+          <Logo />
+        </Link>
+
+        <nav className="site-nav-desktop" aria-label="Navegação principal">
+          {NAV_LINKS.map((item) => {
+            const isActive = router.pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`site-nav-link ${isActive ? 'is-active' : ''}`}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        <div className="site-header-actions">
+          <a
+            href={PROFILE.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn-primary-vp"
+          >
+            Contato
+          </a>
+
+          <button
+            type="button"
+            className="site-menu-toggle"
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            <i className={`bi ${menuOpen ? 'bi-x-lg' : 'bi-list'}`} aria-hidden="true" />
+          </button>
         </div>
-    </div>
-    
-    </nav>
+      </div>
 
+      {menuOpen && (
+        <nav id="mobile-nav-drawer" className="site-nav-mobile" aria-label="Menu mobile">
+          <div className="container py-3 d-flex flex-column gap-2">
+            {NAV_LINKS.map((item) => {
+              const isActive = router.pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`site-nav-mobile-link ${isActive ? 'is-active' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+            <a
+              href={PROFILE.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primary-vp text-center mt-2"
+            >
+              Entrar em contato
+            </a>
+          </div>
+        </nav>
+      )}
+    </header>
   );
-};
-
-export default Navbar;
+}

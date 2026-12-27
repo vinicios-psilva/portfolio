@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="16" fill="#141416"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
+  <!-- Stylized V formed as sleek ascending geometry -->
+  <path d="M14 21L24.5 44L32.5 27" stroke="#F4F4F5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Stylized ascending analytics bars forming the P / data signal -->
+  <rect x="36" y="34" width="4.5" height="10" rx="2" fill="#60A5FA"/>
+  <rect x="43" y="27" width="4.5" height="17" rx="2" fill="#93C5FD"/>
+  <rect x="50" y="19" width="4.5" height="25" rx="2" fill="#E5A44C"/>
+</svg>
